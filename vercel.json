@@ -3,6 +3,19 @@
   "installCommand": "npm install",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "mspixelpulse-demo-pet-grooming-stud.vercel.app"
+        }
+      ],
+      "destination": "https://petgrooming.mspixelpulse.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/",
@@ -33,11 +46,20 @@
       "destination": "/contact/index.html"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!sitemap\\.xml$).*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
     {
       "source": "/media/(.*)",
       "headers": [

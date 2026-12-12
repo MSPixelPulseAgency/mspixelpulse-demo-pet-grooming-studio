@@ -35,7 +35,6 @@ export default function App() {
                 <SEO
                   title="Page not found | Stephy"
                   description="Find your way back to Stephy Pet Grooming."
-                  noindex
                 />
                 <PageHero
                   eyebrow="A little detour"

@@ -1,3 +1,2 @@
 User-agent: *
 Allow: /
-Sitemap: https://petgrooming.mspixelpulse.com/sitemap.xml

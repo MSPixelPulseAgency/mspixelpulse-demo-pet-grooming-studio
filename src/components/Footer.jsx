@@ -136,7 +136,16 @@ export default function Footer() {
         </div>
       </div>
       <div className="section-inner footer-bottom">
-        <p>{site.disclosure}</p>
+        <p>
+          {site.disclosure}{" "}
+          <a style={{ display: "inline", minHeight: 0 }} href="https://mspixelpulse.com/projects/stephy-pet-grooming-studio">
+            See the case study
+          </a>{" "}
+          ·{" "}
+          <a style={{ display: "inline", minHeight: 0 }} href="https://mspixelpulse.com/free-website-demo?industry=pet-grooming&utm_source=demo&utm_medium=referral&utm_campaign=pet-grooming-demo">
+            Request a free website demo
+          </a>
+        </p>
         <a href="/media-credits.html">
           Media & licensing <ArrowUpRight size={14} aria-hidden="true" />
         </a>

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { site } from "../data/site.js";
-export default function SEO({ title, description, noindex = false }) {
+export default function SEO({ title, description }) {
   const { pathname } = useLocation();
   useEffect(() => {
     document.title = title;
@@ -17,16 +17,8 @@ export default function SEO({ title, description, noindex = false }) {
       node.content = content;
     }
     meta('meta[name="description"]', { name: "description" }, description);
-    meta(
-      'meta[name="robots"]',
-      { name: "robots" },
-      noindex ||
-        location.hostname.includes("vercel.app") ||
-        location.hostname === "localhost" ||
-        location.hostname === "127.0.0.1"
-        ? "noindex, nofollow"
-        : "index, follow",
-    );
+    // Concept website: public for prospects, never indexed (see vercel.json).
+    meta('meta[name="robots"]', { name: "robots" }, "noindex, follow");
     for (const [property, content] of Object.entries({
       "og:title": title,
       "og:description": description,
@@ -48,6 +40,6 @@ export default function SEO({ title, description, noindex = false }) {
       document.head.appendChild(canonical);
     }
     canonical.href = site.url + pathname;
-  }, [title, description, pathname, noindex]);
+  }, [title, description, pathname]);
   return null;
 }
